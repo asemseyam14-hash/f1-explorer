@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>F1 Explorer</title>
+<link rel="icon" href="data:image/svg+xml,
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'>
+<text x='8' y='48' font-size='44' font-weight='bold' fill='red'>F1</text>
+</svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>F1 Explorer</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background-color: #0d0d0d;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      z-index: 1;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 80px;
+      color: red;
+      letter-spacing: 3px;
+      z-index: 2;
+      margin-bottom: 40px;
+      font-weight: 900;
+      text-shadow: 0 0 10px red;
+    }
+
+    .search-bar {
+      display: flex;
+      width: 60%;
+      max-width: 700px;
+      border: 3px solid red;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #1c1c1c;
+      z-index: 2;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      outline: none;
+      background-color: transparent;
+      color: white;
+      font-size: 18px;
+    }
+
+    button {
+      background-color: red;
+      border: none;
+      color: white;
+      font-size: 18px;
+      font-weight: bold;
+      padding: 14px 24px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #b30000;
+    }
+
+    /* Images */
+    .verstappen {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 100%;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .piastri {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 250px;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    .ferrari {
+      position: absolute;
+      bottom: 70px;
+      right: 0;
+      height: 280px;
+      opacity: 0.95;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      z-index: 3;
+    }
+
+    .signup-btn {
+      background-color: #00308f;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .signup-btn:hover {
+      background-color: #002266;
+    }
+
+    .tire-icon {
+      width: 30px;
+      height: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <button class="signup-btn">Sign up</button>
+    <img class="tire-icon" src="http://tyre-assets.pirelli.com/staticfolder/Tyre/resources/img/red-parentesi.png" alt="F1 Tire">
+  </div>
+
+  <!-- Centered search container -->
+  <div class="container">
+    <h1>F1 EXPLORER</h1>
+    <form class="search-bar" id="searchForm">
+      <input type="text" id="searchInput" placeholder="Search the web..." autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
+
+  <!-- Background and side images -->
+  <img class="verstappen" src="https://sportrenders.com/wp-content/uploads/2024/05/Max-Verstappen-PNG-F1-Render--670x838.png" alt="Verstappen">
+  <img class="piastri" src="https://sportrenders.com/wp-content/uploads/2023/10/Piastri-PNG-Render-Mclaren-Podium-F1-Sport-Renders.png" alt="Piastri">
+  <img class="ferrari" src="https://www.pngplay.com/wp-content/uploads/13/F1-Ferrari-Transparent-File.png" alt="Ferrari F1">
+
+  <!-- JS for search -->
+  <script>
+    const form = document.getElementById('searchForm');
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const query = document.getElementById('searchInput').value.trim();
+      if (query) {
+        const duckUrl = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+        window.location.href = duckUrl; // opens in same tab
+      }
+    });
+  </script>
+
+</body>
+</html>
